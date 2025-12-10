@@ -1,24 +1,41 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: '#fff',
+        },
+        headerTintColor: '#1f2937',
+        headerTitleStyle: {
+          fontWeight: 'bold',
+        },
+      }}
+    >
+      <Stack.Screen 
+        name="index" 
+        options={{ 
+          title: 'City Pulse',
+          headerShown: false 
+        }} 
+      />
+      <Stack.Screen 
+        name="news-feed" 
+        options={{ headerShown: false }} 
+      />
+      <Stack.Screen 
+        name="bookmarks" 
+        options={{ title: 'Bookmarks' }} 
+      />
+      <Stack.Screen 
+        name="alerts" 
+        options={{ title: 'Emergency Alerts' }} 
+      />
+      <Stack.Screen 
+        name="article/[id]" 
+        options={{ title: 'Article' }} 
+      />
+    </Stack>
   );
 }
